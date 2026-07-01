@@ -1,0 +1,87 @@
+{% extends 'emotion_app/base.html' %}
+{% load static %}
+
+{% block title %}Webcam Detection - Face Emotion Recognition{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Webcam Detection</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4><i class="bi bi-camera-video"></i> Real-Time Emotion Detection</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Note:</strong> Webcam detection runs on your browser using JavaScript.
+                        For full functionality with the trained model, ensure your webcam is connected and accessible.
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="ratio ratio-4x3">
+                                <video id="webcam" autoplay playsinline></video>
+                            </div>
+                            <canvas id="output" class="d-none"></canvas>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header bg-info text-white">
+                                    <h5>Controls</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button id="startBtn" class="btn btn-success btn-lg">
+                                            <i class="bi bi-play-circle"></i> Start Detection
+                                        </button>
+                                        <button id="stopBtn" class="btn btn-danger btn-lg" disabled>
+                                            <i class="bi bi-stop-circle"></i> Stop Detection
+                                        </button>
+                                    </div>
+
+                                    <hr>
+
+                                    <h6>Current Detection</h6>
+                                    <div id="emotionDisplay" class="text-center mt-3">
+                                        <p class="text-muted">No detection active</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card mt-3">
+                                <div class="card-header bg-secondary text-white">
+                                    <h5>Instructions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ol>
+                                        <li>Click "Start Detection" to begin</li>
+                                        <li>Allow camera access when prompted</li>
+                                        <li>Position your face in front of the camera</li>
+                                        <li>Emotion will be detected in real-time</li>
+                                        <li>Click "Stop Detection" to end</li>
+                                        <li>Press 'Q' to quit detection</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/webcam.js' %}"></script>
+{% endblock %}

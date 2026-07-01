@@ -1,0 +1,11 @@
+Django==5.0.7
+tensorflow==2.20.0
+keras
+opencv-python==4.9.0.80
+opencv-python-headless==4.9.0.80
+numpy
+pandas
+Pillow
+scikit-learn
+matplotlib
+seaborn
